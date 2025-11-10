@@ -1,0 +1,663 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="https://static.readdy.ai/static/e.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Football Academy - Professional Training & Development</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#dc2626',secondary:'#1f2937'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<link rel="stylesheet" type="text/css" href="style.css">
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body { font-family: 'Inter', sans-serif; }
+.hero-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.hero-overlay { background: linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(220,38,38,0.3) 100%); }
+.banner-slide { display: none; }
+.banner-slide.active { display: block; }
+.course-card { transition: all 0.3s ease; }
+.course-card:hover { transform: translateY(-4px); }
+.testimonial-card { min-height: 200px; }
+.blog-card { transition: all 0.3s ease; }
+.blog-card:hover { transform: translateY(-2px); }
+.product-card { transition: all 0.3s ease; }
+.product-card:hover { transform: translateY(-2px); }
+.custom-checkbox { appearance: none; width: 1.25rem; height: 1.25rem; border: 2px solid #d1d5db; border-radius: 0.25rem; position: relative; cursor: pointer; }
+.custom-checkbox:checked { background-color: #dc2626; border-color: #dc2626; }
+.custom-checkbox:checked::after { content: '✓'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 0.75rem; font-weight: bold; }
+.custom-radio { appearance: none; width: 1.25rem; height: 1.25rem; border: 2px solid #d1d5db; border-radius: 50%; position: relative; cursor: pointer; }
+.custom-radio:checked { background-color: #dc2626; border-color: #dc2626; }
+.custom-radio:checked::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 0.5rem; height: 0.5rem; background-color: white; border-radius: 50%; }
+.custom-switch { appearance: none; width: 3rem; height: 1.5rem; background-color: #d1d5db; border-radius: 0.75rem; position: relative; cursor: pointer; transition: background-color 0.3s; }
+.custom-switch:checked { background-color: #dc2626; }
+.custom-switch::after { content: ''; position: absolute; top: 0.125rem; left: 0.125rem; width: 1.25rem; height: 1.25rem; background-color: white; border-radius: 50%; transition: transform 0.3s; }
+.custom-switch:checked::after { transform: translateX(1.5rem); }
+.calendar-day { cursor: pointer; transition: all 0.2s; }
+.calendar-day:hover { background-color: #fee2e2; }
+.calendar-day.available { background-color: #dcfce7; color: #166534; }
+.calendar-day.selected { background-color: #dc2626; color: white; }
+</style>
+</head>
+<body class="bg-white">
+<nav class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex items-center">
+<img style="width: 110px; height: 65px;" src="https://static.readdy.ai/image/ade69868ebee676ae37e60fd77ad09f6/c469fa026bb2a71b5406d23058b23d85.png" alt="KICK OFF FOOTBALL" class="h-10 w-auto">
+</div>
+<div class="hidden md:flex items-center space-x-8">
+<a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors">Home</a>
+<a href="#courses" class="text-gray-700 hover:text-primary font-medium transition-colors">Courses</a>
+<a href="#about" class="text-gray-700 hover:text-primary font-medium transition-colors">About</a>
+<a href="#blog" class="text-gray-700 hover:text-primary font-medium transition-colors">Blog</a>
+<a href="#shop" class="text-gray-700 hover:text-primary font-medium transition-colors">Shop</a>
+<a href="#contact" class="text-gray-700 hover:text-primary font-medium transition-colors">Contact</a>
+</div>
+<button class="bg-primary text-white px-6 py-2 !rounded-button font-semibold hover:bg-red-700 transition-colors whitespace-nowrap">Book Session</button>
+<div class="md:hidden">
+<button id="mobile-menu-btn" class="text-gray-700 hover:text-primary">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-menu-line ri-lg"></i>
+</div>
+</button>
+</div>
+</div>
+</div>
+<div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+<div class="px-4 py-2 space-y-2">
+<a href="#" class="block py-2 text-gray-700 hover:text-primary">Home</a>
+<a href="#courses" class="block py-2 text-gray-700 hover:text-primary">Courses</a>
+<a href="#about" class="block py-2 text-gray-700 hover:text-primary">About</a>
+<a href="#blog" class="block py-2 text-gray-700 hover:text-primary">Blog</a>
+<a href="#shop" class="block py-2 text-gray-700 hover:text-primary">Shop</a>
+<a href="#contact" class="block py-2 text-gray-700 hover:text-primary">Contact</a>
+</div>
+</div>
+</nav>
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+<div class="hero-video-container absolute inset-0">
+<div class="w-full h-full bg-cover bg-center bg-no-repeat " style="background-image: url('https://i.ibb.co.com/39cXYJBn/Red-and-White-Dynamic-Soccer-Team-Acrylic-Tumbler.jpg')"></div>
+</div>
+<div class="hero-overlay absolute inset-0"></div>
+<div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center text-white">
+<div id="rotating-banner" class="mb-8">
+<div class="banner-slide active">
+<h1 class="text-5xl md:text-7xl font-bold mb-4">Elite Football Training</h1>
+<p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">Transform your game with professional coaching and world-class training facilities</p>
+</div>
+<div class="banner-slide">
+<h1 class="text-5xl md:text-7xl font-bold mb-4">Book Your Session Today</h1>
+<p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">Join hundreds of players who have elevated their skills with our expert coaches</p>
+</div>
+<div class="banner-slide">
+<h1 class="text-5xl md:text-7xl font-bold mb-4">Join Our Academy</h1>
+<p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">Experience professional football development in a supportive and challenging environment</p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="border-2 border-white text-white px-8 py-4 !rounded-button text-lg font-semibold hover:bg-white hover:text-gray-900 transition-colors whitespace-nowrap">Book Now</button>
+<button class="border-2 border-white text-white px-8 py-4 !rounded-button text-lg font-semibold hover:bg-white hover:text-gray-900 transition-colors whitespace-nowrap">Watch Video</button>
+</div>
+</div>
+</div>
+</section>
+<section id="booking" class="py-16 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">Book Your Training Session</h2>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">Choose from our range of professional training programs and secure your spot today</p>
+</div>
+<div class="bg-white rounded-xl shadow-lg p-8">
+<div class="grid md:grid-cols-2 gap-8">
+<div>
+<h3 class="text-2xl font-semibold mb-6">Select Your Program</h3>
+<div class="space-y-4 mb-6">
+<div class="flex items-center space-x-3">
+<input type="radio" name="program" value="youth" class="custom-radio" checked>
+<label class="text-lg">Youth Development (Ages 8-16)</label>
+</div>
+<div class="flex items-center space-x-3">
+<input type="radio" name="program" value="adult" class="custom-radio">
+<label class="text-lg">Adult Training (Ages 17+)</label>
+</div>
+<div class="flex items-center space-x-3">
+<input type="radio" name="program" value="elite" class="custom-radio">
+<label class="text-lg">Elite Performance Program</label>
+</div>
+<div class="flex items-center space-x-3">
+<input type="radio" name="program" value="online" class="custom-radio">
+<label class="text-lg">Online Digital Course</label>
+</div>
+</div>
+<div class="mb-6">
+<label class="block text-lg font-medium mb-2">Session Type</label>
+<div class="flex items-center space-x-4">
+<span class="text-gray-600">In-Person</span>
+<input type="checkbox" class="custom-switch" id="session-type">
+<span class="text-gray-600">Online</span>
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block text-lg font-medium mb-2">Full Name</label>
+<input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm" placeholder="Enter your full name">
+</div>
+<div>
+<label class="block text-lg font-medium mb-2">WhatsApp Number</label>
+<input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm" placeholder="+44 7XXX XXXXXX">
+</div>
+</div>
+</div>
+<div>
+<h3 class="text-2xl font-semibold mb-6">Available Dates</h3>
+<div class="bg-gray-50 rounded-lg p-4 mb-6">
+<div class="grid grid-cols-7 gap-1 text-center text-sm font-medium text-gray-600 mb-2">
+<div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center text-sm">
+<div class="calendar-day p-2">1</div>
+<div class="calendar-day p-2">2</div>
+<div class="calendar-day p-2 available">3</div>
+<div class="calendar-day p-2">4</div>
+<div class="calendar-day p-2 available">5</div>
+<div class="calendar-day p-2 available">6</div>
+<div class="calendar-day p-2">7</div>
+<div class="calendar-day p-2">8</div>
+<div class="calendar-day p-2">9</div>
+<div class="calendar-day p-2 available">10</div>
+<div class="calendar-day p-2">11</div>
+<div class="calendar-day p-2 available">12</div>
+<div class="calendar-day p-2 available">13</div>
+<div class="calendar-day p-2">14</div>
+<div class="calendar-day p-2">15</div>
+<div class="calendar-day p-2">16</div>
+<div class="calendar-day p-2 available">17</div>
+<div class="calendar-day p-2">18</div>
+<div class="calendar-day p-2 available">19</div>
+<div class="calendar-day p-2 available">20</div>
+<div class="calendar-day p-2">21</div>
+</div>
+</div>
+<div class="mb-6">
+<label class="block text-lg font-medium mb-2">Preferred Time</label>
+<select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm pr-8">
+<option>9:00 AM - 10:30 AM</option>
+<option>11:00 AM - 12:30 PM</option>
+<option>2:00 PM - 3:30 PM</option>
+<option>4:00 PM - 5:30 PM</option>
+<option>6:00 PM - 7:30 PM</option>
+</select>
+</div>
+<button class="w-full bg-primary text-white py-4 !rounded-button text-lg font-semibold hover:bg-red-700 transition-colors whitespace-nowrap">Book Session - £45</button>
+<p class="text-sm text-gray-500 mt-4 text-center">You'll receive WhatsApp confirmation within 5 minutes</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="courses" class="py-16">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">Training Programs</h2>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">Comprehensive football development programs designed for every skill level and age group</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="course-card bg-white rounded-xl shadow-lg overflow-hidden">
+<div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Young%20football%20players%20aged%208-16%20practicing%20dribbling%20skills%20on%20grass%20field%2C%20youth%20development%20training%20session%20with%20professional%20coach%20guidance%2C%20bright%20natural%20lighting%20with%20clean%20modern%20sports%20facility%20background&width=400&height=300&seq=course001&orientation=landscape')"></div>
+<div class="p-6">
+<h3 class="text-xl font-semibold mb-2">Youth Development</h3>
+<p class="text-gray-600 mb-4">Ages 8-16 • Building fundamental skills and football intelligence</p>
+<div class="flex items-center justify-between mb-4">
+<span class="text-2xl font-bold text-primary">£35/session</span>
+<span class="text-sm text-gray-500">90 minutes</span>
+</div>
+<button class="w-full bg-primary text-white py-3 !rounded-button font-semibold hover:bg-red-700 transition-colors whitespace-nowrap">Book Now</button>
+</div>
+</div>
+<div class="course-card bg-white rounded-xl shadow-lg overflow-hidden">
+<div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Adult%20football%20players%20training%20intensive%20skills%20on%20professional%20grass%20pitch%2C%20competitive%20adult%20training%20session%20with%20advanced%20techniques%2C%20modern%20sports%20facility%20with%20clean%20minimalist%20background&width=400&height=300&seq=course002&orientation=landscape')"></div>
+<div class="p-6">
+<h3 class="text-xl font-semibold mb-2">Adult Training</h3>
+<p class="text-gray-600 mb-4">Ages 17+ • Advanced techniques and competitive preparation</p>
+<div class="flex items-center justify-between mb-4">
+<span class="text-2xl font-bold text-primary">£45/session</span>
+<span class="text-sm text-gray-500">120 minutes</span>
+</div>
+<button class="w-full bg-primary text-white py-3 !rounded-button font-semibold hover:bg-red-700 transition-colors whitespace-nowrap">Book Now</button>
+</div>
+</div>
+<div class="course-card bg-white rounded-xl shadow-lg overflow-hidden">
+<div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Elite%20football%20performance%20training%20with%20professional%20players%20doing%20advanced%20drills%2C%20high%20intensity%20training%20session%20on%20premium%20grass%20field%2C%20modern%20professional%20sports%20academy%20facility%20background&width=400&height=300&seq=course003&orientation=landscape')"></div>
+<div class="p-6">
+<h3 class="text-xl font-semibold mb-2">Elite Performance</h3>
+<p class="text-gray-600 mb-4">Professional level • High-intensity performance optimization</p>
+<div class="flex items-center justify-between mb-4">
+<span class="text-2xl font-bold text-primary">£75/session</span>
+<span class="text-sm text-gray-500">150 minutes</span>
+</div>
+<button class="w-full bg-primary text-white py-3 !rounded-button font-semibold hover:bg-red-700 transition-colors whitespace-nowrap">Book Now</button>
+</div>
+</div>
+<div class="course-card bg-white rounded-xl shadow-lg overflow-hidden">
+<div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Football%20goalkeeper%20training%20session%20with%20specialized%20equipment%20and%20professional%20coaching%2C%20goalkeeper%20specific%20drills%20on%20grass%20field%2C%20modern%20sports%20training%20facility%20with%20clean%20background&width=400&height=300&seq=course004&orientation=landscape')"></div>
+<div class="p-6">
+<h3 class="text-xl font-semibold mb-2">Goalkeeper Specialist</h3>
+<p class="text-gray-600 mb-4">All ages • Specialized goalkeeper training and techniques</p>
+<div class="flex items-center justify-between mb-4">
+<span class="text-2xl font-bold text-primary">£50/session</span>
+<span class="text-sm text-gray-500">90 minutes</span>
+</div>
+<button class="w-full bg-primary text-white py-3 !rounded-button font-semibold hover:bg-red-700 transition-colors whitespace-nowrap">Book Now</button>
+</div>
+</div>
+<div class="course-card bg-white rounded-xl shadow-lg overflow-hidden">
+<div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Online%20digital%20football%20coaching%20course%20displayed%20on%20laptop%20screen%20with%20football%20field%20background%2C%20modern%20e-learning%20platform%20for%20football%20training%2C%20clean%20digital%20interface%20design&width=400&height=300&seq=course005&orientation=landscape')"></div>
+<div class="p-6">
+<h3 class="text-xl font-semibold mb-2">Online Digital Course</h3>
+<p class="text-gray-600 mb-4">Remote learning • Tactical analysis and theory sessions</p>
+<div class="flex items-center justify-between mb-4">
+<span class="text-2xl font-bold text-primary">£25/session</span>
+<span class="text-sm text-gray-500">60 minutes</span>
+</div>
+<button class="w-full bg-primary text-white py-3 !rounded-button font-semibold hover:bg-red-700 transition-colors whitespace-nowrap">Book Now</button>
+</div>
+</div>
+<div class="course-card bg-white rounded-xl shadow-lg overflow-hidden">
+<div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Football%20summer%20camp%20with%20multiple%20young%20players%20training%20together%20on%20grass%20field%2C%20group%20training%20session%20with%20professional%20coaches%2C%20bright%20summer%20day%20at%20modern%20sports%20facility&width=400&height=300&seq=course006&orientation=landscape')"></div>
+<div class="p-6">
+<h3 class="text-xl font-semibold mb-2">Summer Camp</h3>
+<p class="text-gray-600 mb-4">Ages 6-18 • Intensive week-long development program</p>
+<div class="flex items-center justify-between mb-4">
+<span class="text-2xl font-bold text-primary">£180/week</span>
+<span class="text-sm text-gray-500">5 days</span>
+</div>
+<button class="w-full bg-primary text-white py-3 !rounded-button font-semibold hover:bg-red-700 transition-colors whitespace-nowrap">Book Now</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="testimonials" class="py-16 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">Success Stories</h2>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">Hear from players and parents who have experienced our transformative training programs</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="testimonial-card bg-white rounded-xl shadow-lg p-8">
+<div class="flex items-center mb-4">
+<div class="w-12 h-12 bg-gray-200 rounded-full mr-4"></div>
+<div>
+<h4 class="font-semibold">James Mitchell</h4>
+<p class="text-sm text-gray-600">Parent</p>
+</div>
+</div>
+<div class="flex mb-4">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-star-fill text-yellow-400"></i>
+</div>
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-star-fill text-yellow-400"></i>
+</div>
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-star-fill text-yellow-400"></i>
+</div>
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-star-fill text-yellow-400"></i>
+</div>
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-star-fill text-yellow-400"></i>
+</div>
+</div>
+<p class="text-gray-700">"My son Marcus has improved tremendously since joining the academy. The coaches are professional and really care about each player's development. Highly recommended!"</p>
+</div>
+<div class="testimonial-card bg-white rounded-xl shadow-lg p-8">
+<div class="flex items-center mb-4">
+<div class="w-12 h-12 bg-gray-200 rounded-full mr-4"></div>
+<div>
+<h4 class="font-semibold">Sophie Thompson</h4>
+<p class="text-sm text-gray-600">Player, Age 16</p>
+</div>
+</div>
+<div class="flex mb-4">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-star-fill text-yellow-400"></i>
+</div>
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-star-fill text-yellow-400"></i>
+</div>
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-star-fill text-yellow-400"></i>
+</div>
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-star-fill text-yellow-400"></i>
+</div>
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-star-fill text-yellow-400"></i>
+</div>
+</div>
+<p class="text-gray-700">"The training here is incredible! I've learned so much about tactics and technique. The coaches push you to be your best while keeping it fun and engaging."</p>
+</div>
+<div class="testimonial-card bg-white rounded-xl shadow-lg p-8">
+<div class="flex items-center mb-4">
+<div class="w-12 h-12 bg-gray-200 rounded-full mr-4"></div>
+<div>
+<h4 class="font-semibold">David Rodriguez</h4>
+<p class="text-sm text-gray-600">Adult Player</p>
+</div>
+</div>
+<div class="flex mb-4">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-star-fill text-yellow-400"></i>
+</div>
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-star-fill text-yellow-400"></i>
+</div>
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-star-fill text-yellow-400"></i>
+</div>
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-star-fill text-yellow-400"></i>
+</div>
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-star-fill text-yellow-400"></i>
+</div>
+</div>
+<p class="text-gray-700">"As an adult returning to football, I was nervous about joining. The academy made me feel welcome and helped me regain my confidence on the pitch."</p>
+</div>
+</div>
+</div>
+</section>
+<section id="blog" class="py-16">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">Latest News & Articles</h2>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">Stay updated with match reports, coaching insights, and football development tips</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+<article class="blog-card bg-white rounded-xl shadow-lg overflow-hidden">
+<div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Football%20match%20action%20shot%20with%20players%20competing%20for%20ball%20on%20grass%20field%2C%20dynamic%20sports%20photography%20showing%20competitive%20football%20game%2C%20bright%20stadium%20lighting%20with%20clean%20background&width=400&height=300&seq=blog001&orientation=landscape')"></div>
+<div class="p-6">
+<div class="flex items-center text-sm text-gray-500 mb-2">
+<span>November 8, 2025</span>
+<span class="mx-2">•</span>
+<span>Match Report</span>
+</div>
+<h3 class="text-xl font-semibold mb-3">Academy Team Wins Regional Championship</h3>
+<p class="text-gray-600 mb-4">Our U16 team secured a fantastic 3-1 victory against Manchester United Academy in the regional finals, showcasing exceptional teamwork and skill development.</p>
+<a href="#" class="text-primary font-semibold hover:text-red-700 transition-colors">Read More</a>
+</div>
+</article>
+<article class="blog-card bg-white rounded-xl shadow-lg overflow-hidden">
+<div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Football%20coach%20demonstrating%20tactical%20formation%20on%20whiteboard%20with%20players%20listening%2C%20professional%20coaching%20session%20in%20modern%20training%20facility%2C%20educational%20sports%20environment&width=400&height=300&seq=blog002&orientation=landscape')"></div>
+<div class="p-6">
+<div class="flex items-center text-sm text-gray-500 mb-2">
+<span>November 5, 2025</span>
+<span class="mx-2">•</span>
+<span>Coaching Tips</span>
+</div>
+<h3 class="text-xl font-semibold mb-3">5 Essential Skills Every Young Player Must Master</h3>
+<p class="text-gray-600 mb-4">Discover the fundamental techniques that form the foundation of excellent football development, from first touch to tactical awareness.</p>
+<a href="#" class="text-primary font-semibold hover:text-red-700 transition-colors">Read More</a>
+</div>
+</article>
+<article class="blog-card bg-white rounded-xl shadow-lg overflow-hidden">
+<div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Football%20nutrition%20and%20fitness%20training%20setup%20with%20healthy%20food%20and%20exercise%20equipment%2C%20sports%20science%20approach%20to%20football%20performance%2C%20clean%20modern%20gym%20environment&width=400&height=300&seq=blog003&orientation=landscape')"></div>
+<div class="p-6">
+<div class="flex items-center text-sm text-gray-500 mb-2">
+<span>November 2, 2025</span>
+<span class="mx-2">•</span>
+<span>Performance</span>
+</div>
+<h3 class="text-xl font-semibold mb-3">Nutrition Guide for Peak Football Performance</h3>
+<p class="text-gray-600 mb-4">Learn how proper nutrition can enhance your training results and match performance with our comprehensive guide to football nutrition.</p>
+<a href="#" class="text-primary font-semibold hover:text-red-700 transition-colors">Read More</a>
+</div>
+</article>
+</div>
+<div class="text-center mt-12">
+<button class="bg-primary text-white px-8 py-3 !rounded-button font-semibold hover:bg-red-700 transition-colors whitespace-nowrap">View All Articles</button>
+</div>
+</div>
+</section>
+<section id="shop" class="py-16 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">Academy Shop</h2>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">Get your official academy merchandise and training equipment</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+<div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Professional%20red%20football%20training%20jersey%20with%20academy%20logo%20on%20clean%20white%20background%2C%20high%20quality%20sports%20apparel%20product%20photography%2C%20minimalist%20presentation%20style&width=300&height=300&seq=shop001&orientation=squarish')"></div>
+<div class="p-6">
+<h3 class="text-lg font-semibold mb-2">Academy Training Jersey</h3>
+<p class="text-gray-600 mb-4">Official red training shirt with moisture-wicking technology</p>
+<div class="flex items-center justify-between">
+<span class="text-xl font-bold text-primary">£35</span>
+<button class="bg-primary text-white px-4 py-2 !rounded-button font-semibold hover:bg-red-700 transition-colors whitespace-nowrap text-sm">Add to Cart</button>
+</div>
+</div>
+</div>
+<div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+<div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Black%20football%20training%20shorts%20with%20red%20academy%20logo%20on%20clean%20white%20background%2C%20professional%20sports%20apparel%20product%20photography%2C%20minimalist%20presentation%20style&width=300&height=300&seq=shop002&orientation=squarish')"></div>
+<div class="p-6">
+<h3 class="text-lg font-semibold mb-2">Training Shorts</h3>
+<p class="text-gray-600 mb-4">Lightweight black shorts with academy branding</p>
+<div class="flex items-center justify-between">
+<span class="text-xl font-bold text-primary">£25</span>
+<button class="bg-primary text-white px-4 py-2 !rounded-button font-semibold hover:bg-red-700 transition-colors whitespace-nowrap text-sm">Add to Cart</button>
+</div>
+</div>
+</div>
+<div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+<div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Professional%20football%20training%20cones%20and%20equipment%20set%20on%20grass%20field%2C%20orange%20training%20cones%20and%20sports%20equipment%2C%20clean%20sports%20training%20setup&width=300&height=300&seq=shop003&orientation=squarish')"></div>
+<div class="p-6">
+<h3 class="text-lg font-semibold mb-2">Training Equipment Set</h3>
+<p class="text-gray-600 mb-4">Complete set of cones, markers, and training aids</p>
+<div class="flex items-center justify-between">
+<span class="text-xl font-bold text-primary">£45</span>
+<button class="bg-primary text-white px-4 py-2 !rounded-button font-semibold hover:bg-red-700 transition-colors whitespace-nowrap text-sm">Add to Cart</button>
+</div>
+</div>
+</div>
+<div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+<div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=White%20football%20water%20bottle%20with%20red%20academy%20logo%20on%20clean%20white%20background%2C%20professional%20sports%20bottle%20product%20photography%2C%20minimalist%20presentation%20style&width=300&height=300&seq=shop004&orientation=squarish')"></div>
+<div class="p-6">
+<h3 class="text-lg font-semibold mb-2">Academy Water Bottle</h3>
+<p class="text-gray-600 mb-4">BPA-free sports bottle with academy logo</p>
+<div class="flex items-center justify-between">
+<span class="text-xl font-bold text-primary">£15</span>
+<button class="bg-primary text-white px-4 py-2 !rounded-button font-semibold hover:bg-red-700 transition-colors whitespace-nowrap text-sm">Add to Cart</button>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center mt-12">
+<button class="bg-primary text-white px-8 py-3 !rounded-button font-semibold hover:bg-red-700 transition-colors whitespace-nowrap">View All Products</button>
+</div>
+</div>
+</section>
+<section id="cta" class="py-16 bg-primary text-white">
+<div  class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<h2 class="text-4xl font-bold mb-4">Ready to Elevate Your Game?</h2>
+<p class="text-xl mb-8 max-w-3xl mx-auto">Join hundreds of players who have transformed their skills with our professional coaching and world-class training programs</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-white text-primary px-8 py-4 !rounded-button text-lg font-semibold hover:bg-gray-100 transition-colors whitespace-nowrap">Book Free Trial</button>
+<button class="border-2 border-white text-white px-8 py-4 !rounded-button text-lg font-semibold hover:bg-white hover:text-primary transition-colors whitespace-nowrap">Call Us Now</button>
+</div>
+</div>
+</section>
+<footer id="contact" class="bg-secondary text-white py-16">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid md:grid-cols-4 gap-8 mb-8">
+<div>
+<img src="https://static.readdy.ai/image/ade69868ebee676ae37e60fd77ad09f6/c469fa026bb2a71b5406d23058b23d85.png" alt="KICK OFF FOOTBALL" class="h-8 w-auto mb-4">
+<p class="text-gray-300 mb-4">Professional football academy dedicated to developing players of all ages and skill levels through expert coaching and modern training methods.</p>
+<div class="flex space-x-4">
+<a href="#" class="text-gray-300 hover:text-primary transition-colors">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-facebook-fill"></i>
+</div>
+</a>
+<a href="#" class="text-gray-300 hover:text-primary transition-colors">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-instagram-fill"></i>
+</div>
+</a>
+<a href="#" class="text-gray-300 hover:text-primary transition-colors">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-twitter-fill"></i>
+</div>
+</a>
+<a href="#" class="text-gray-300 hover:text-primary transition-colors">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-youtube-fill"></i>
+</div>
+</a>
+</div>
+</div>
+<div>
+<h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+<ul class="space-y-2 text-gray-300">
+<li><a href="#" class="hover:text-primary transition-colors">Home</a></li>
+<li><a href="#courses" class="hover:text-primary transition-colors">Training Programs</a></li>
+<li><a href="#about" class="hover:text-primary transition-colors">About Us</a></li>
+<li><a href="#blog" class="hover:text-primary transition-colors">Blog</a></li>
+<li><a href="#shop" class="hover:text-primary transition-colors">Shop</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-semibold mb-4">Programs</h3>
+<ul class="space-y-2 text-gray-300">
+<li><a href="#" class="hover:text-primary transition-colors">Youth Development</a></li>
+<li><a href="#" class="hover:text-primary transition-colors">Adult Training</a></li>
+<li><a href="#" class="hover:text-primary transition-colors">Elite Performance</a></li>
+<li><a href="#" class="hover:text-primary transition-colors">Goalkeeper Training</a></li>
+<li><a href="#" class="hover:text-primary transition-colors">Online Courses</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-semibold mb-4">Contact Info</h3>
+<div class="space-y-2 text-gray-300">
+<p class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center mr-2">
+<i class="ri-map-pin-line"></i>
+</div>
+123 Football Lane, Manchester, UK
+</p>
+<p class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center mr-2">
+<i class="ri-phone-line"></i>
+</div>
++44 161 123 4567
+</p>
+<p class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center mr-2">
+<i class="ri-whatsapp-line"></i>
+</div>
++44 7123 456789
+</p>
+<p class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center mr-2">
+<i class="ri-mail-line"></i>
+</div>
+info@eliteacademy.co.uk
+</p>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-700 pt-8">
+<div class="flex flex-col md:flex-row justify-between items-center">
+<p class="text-gray-300 text-sm">© 2025 Elite Football Academy. All rights reserved.</p>
+<div class="flex space-x-6 mt-4 md:mt-0">
+<a href="#" class="text-gray-300 hover:text-primary text-sm transition-colors">Privacy Policy</a>
+<a href="#" class="text-gray-300 hover:text-primary text-sm transition-colors">Terms of Service</a>
+<a href="#" class="text-gray-300 hover:text-primary text-sm transition-colors">Cookie Policy</a>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<script id="mobile-menu-toggle">
+document.addEventListener('DOMContentLoaded', function() {
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+mobileMenuBtn.addEventListener('click', function() {
+mobileMenu.classList.toggle('hidden');
+});
+});
+</script>
+<script id="rotating-banner">
+document.addEventListener('DOMContentLoaded', function() {
+const slides = document.querySelectorAll('.banner-slide');
+let currentSlide = 0;
+function showNextSlide() {
+slides[currentSlide].classList.remove('active');
+currentSlide = (currentSlide + 1) % slides.length;
+slides[currentSlide].classList.add('active');
+}
+setInterval(showNextSlide, 4000);
+});
+</script>
+<script id="calendar-interaction">
+document.addEventListener('DOMContentLoaded', function() {
+const calendarDays = document.querySelectorAll('.calendar-day');
+calendarDays.forEach(day => {
+day.addEventListener('click', function() {
+if (this.classList.contains('available')) {
+calendarDays.forEach(d => d.classList.remove('selected'));
+this.classList.add('selected');
+}
+});
+});
+});
+</script>
+<script id="form-interactions">
+document.addEventListener('DOMContentLoaded', function() {
+const radioButtons = document.querySelectorAll('.custom-radio');
+const checkboxes = document.querySelectorAll('.custom-checkbox');
+const switches = document.querySelectorAll('.custom-switch');
+radioButtons.forEach(radio => {
+radio.addEventListener('change', function() {
+if (this.name) {
+document.querySelectorAll(`input[name="${this.name}"]`).forEach(r => {
+r.checked = false;
+});
+this.checked = true;
+}
+});
+});
+checkboxes.forEach(checkbox => {
+checkbox.addEventListener('click', function() {
+this.checked = !this.checked;
+});
+});
+switches.forEach(switchEl => {
+switchEl.addEventListener('click', function() {
+this.checked = !this.checked;
+});
+});
+});
+</script>
+<script>
+    !function (t, e) { var o, n, p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+    posthog.init('phc_t9tkQZJiyi2ps9zUYm8TDsL6qXo4YmZx0Ot5rBlAlEd', {
+        api_host: 'https://us.i.posthog.com',
+        autocapture: false,
+        capture_pageview: false,
+        capture_pageleave: false,
+        capture_performance: {
+            web_vitals: false,
+        },
+        rageclick: false,
+    })
+    window.shareKey = 'wLpwguBjSdgmTsyWAkCS-g';
+    window.host = 'readdy.ai';
+</script>
+</body>
+</html>
